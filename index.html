@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katrice Trexia Antaran | About Me</title>
+
+<style>
+:root{
+  --bg:#1b1626;
+  --panel:#241c33;
+  --lav:#cdb7f6;
+  --accent:#9f86ff;
+  --soft:#e6dbff;
+  --muted:#b9a8dd;
+}
+
+*{
+  box-sizing:border-box;
+  font-family:"Courier New", monospace;
+}
+
+body{
+  margin:0;
+  background:radial-gradient(1000px 500px at 10% 10%, #2b2140, var(--bg));
+  color:var(--soft);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* INTRO */
+.intro{
+  position:fixed;
+  inset:0;
+  background:var(--bg);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+  transition:.8s;
+}
+.intro.hidden{
+  opacity:0;
+  visibility:hidden;
+}
+
+.intro-box{
+  text-align:center;
+  background:var(--panel);
+  padding:30px;
+  border-radius:18px;
+  border:1px dashed rgba(255,255,255,.2);
+}
+
+.intro-cat{
+  animation:dance 1.2s infinite;
+}
+
+@keyframes dance{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+  100%{transform:translateY(0)}
+}
+
+button{
+  background:rgba(159,134,255,.25);
+  border:1px solid rgba(159,134,255,.45);
+  color:var(--soft);
+  padding:10px 18px;
+  border-radius:10px;
+  cursor:pointer;
+}
+button:hover{
+  background:rgba(159,134,255,.4);
+}
+
+/* TERMINAL */
+.terminal{
+  width:min(960px,100%);
+  background:linear-gradient(180deg,#2a2140,var(--panel));
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,.45);
+  opacity:0;
+  transition:1s;
+}
+.terminal.show{
+  opacity:1;
+}
+
+.bar{
+  padding:10px 14px;
+  background:#1e1830;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.content{
+  padding:24px;
+}
+
+/* HEADER */
+.school{
+  font-size:12px;
+  color:var(--muted);
+}
+.name{
+  font-size:28px;
+  color:var(--lav);
+  margin:6px 0;
+}
+.section-name{
+  font-size:14px;
+  color:var(--accent);
+}
+
+/* PROFILE */
+.profile{
+  display:grid;
+  grid-template-columns:1fr 180px;
+  gap:20px;
+  margin-top:20px;
+}
+
+.photo-box{
+  border:2px dashed var(--accent);
+  border-radius:12px;
+  height:220px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--muted);
+}
+
+/* ABOUT */
+.about-buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:20px;
+}
+
+.about-section{
+  display:none;
+  margin-top:20px;
+  background:rgba(255,255,255,.05);
+  padding:16px;
+  border-radius:12px;
+  border:1px dashed rgba(255,255,255,.2);
+}
+.about-section.active{
+  display:block;
+}
+
+/* POLAROID */
+.polaroid{
+  margin-top:12px;
+  background:#faf7ff;
+  color:#333;
+  width:200px;
+  padding:10px 10px 20px;
+  border-radius:6px;
+  box-shadow:0 6px 20px rgba(0,0,0,.3);
+  text-align:center;
+  font-size:12px;
+}
+
+.polaroid .img,
+.img-placeholder{
+  width:100%;
+  height:140px;
+  border:1px dashed #999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#777;
+  font-size:11px;
+  margin-bottom:8px;
+}
+
+/* EXPERIENCE GALLERY */
+.experience-gallery{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  margin-top:16px;
+}
+
+.cat{
+  animation:dance 1.2s infinite;
+}
+
+a{
+  color:var(--lav);
+  text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="intro" id="intro">
+  <div class="intro-box">
+<pre class="intro-cat">
+/\_/\
+  ( o.o ) ♫
+> ^ <
+</pre>
+    <p>Welcome to my console world 🌸</p>
+    <button id="openBtn">OPEN ME 🐾</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="terminal">
+  <div class="bar">Lavender Console Blog</div>
+
+  <div class="content">
+
+    <div class="school">Sablayan National Comprehensive High School (SABNAHIS)</div>
+    <div class="name">Hello! I am Katrice Trexia Antaran</div>
+    <div class="section-name">STEM 12 — Bernhard Riemann</div>
+
+    <div class="profile">
+      <p>This is my personal bionote and story ✨</p>
+      <div class="photo-box">  <img src="https://ibb.co/6RnNsndN.jpg" width="200" height="200"></div>
+    </div>
+
+    <h3>&gt; ABOUT ME</h3>
+
+    <div class="about-buttons">
+      <button onclick="openAbout('basic')">Basic information about me</button>
+      <button onclick="openAbout('person')">Kind of person I am</button>
+      <button onclick="openAbout('love')">What I love</button>
+      <button onclick="openAbout('dream')">My dream</button>
+      <button onclick="openAbout('fun')">My fun facts about me</button>
+    </div>
+
+    <div id="basic" class="about-section">
+      <p>I am Katrice Trexia Antaran, a Senior High School student from Sablayan National Comprehensive High School (SABNAHIS), currently taking up STEM 12 under the section Bernhard Riemann. I see myself as someone who is constantly learning—not only from school lessons, but also from real-life experiences. I enjoy expressing my thoughts through writing and creative projects, especially when I can turn my ideas into something meaningful and personal.
+I am a curious and reflective person who values growth, creativity, and self-discovery. I love working on projects that allow me to show who I am, whether through journaling, design, or simple details that make things feel uniquely mine. I dream of becoming someone who is confident, capable, and true to myself, and I believe that every experience—big or small—helps shape the person I am becoming.
+
+BTW I am proud of being IGLESIA NI CRISTO(INC)</p>
+      <div class="polaroid">
+        <div class="img">  <img src="https://ibb.co/1GggGQHk.jpg" width="200" height="150"> </div>
+        PNK socializing
+      </div>
+    </div>
+
+    <div id="person" class="about-section">
+      <p>I love cats, crafting, journaling, music, arts, board games, cooking and playing instruments.</p>
+      <div class="polaroid">
+        <div class="img"> <img src="https://ibb.co/<sdknDfvW></sdknDfvW.jpg>" width="200" height="150"></div>
+        Personality
+      </div>
+    </div>
+
+    <div id="love" class="about-section">
+      <p>I love cats, crafting, journaling, music, arts, board games, cooking and playing instruments and COFFEE.</p>
+      <div class="polaroid">
+        <div class="img"><img src="https://ibb.co/FFQfWfR.jpg" width="200" height="150"></div>
+        Favorites
+      </div>
+    </div>
+
+    <div id="dream" class="about-section">
+      <p>Someday, I want to become a <strong>Forest Ranger</strong> and make some small businesses ૮₍ ˶•⤙•˶ ₎ა</p>
+      <div class="polaroid">
+        <div class="img"><img src="https://ibb.co/gZSVZnpq.jpg" width="200" height="150"></div>
+        Dreams
+      </div>
+    </div>
+
+    <div id="fun" class="about-section">
+      <p>Science Nerd, Cat lover(obviously), vegetarian,playing guitar, I sing, song writing, crammer, and not really a fan of eating fishes</p>
+      <div class="polaroid">
+        <div class="img"><img src="https://ibb.co/0VZhjPKD.jpg" width="200" height="150"></div>
+        Fun Facts
+      </div>
+    </div>
+
+    <!-- EXPERIENCES -->
+    <div class="section">
+      <h2>&gt; My Experiences this January</h2>
+      <div class="box">
+        <p>
+          This section contains some moments, memories, and experiences that I had
+          this January. Each picture represents a story that shaped me.
+        </p>
+
+        <div class="experience-gallery">
+          <div class="polaroid">
+            <div class="img-placeholder"><img src="https://ibb.co/G3R7G5B8.jpg" width="200" height="150"></div>
+            Work Immersion First week
+          </div>
+
+          <div class="polaroid">
+            <div class="img-placeholder"><img src="https://ibb.co/xwJfqp3.jpg" width="200" height="150"></div>
+            Work Immersion second week
+          </div>
+
+          <div class="polaroid">
+            <div class="img-placeholder"><img src="https://ibb.co/Q7WH5v00.jpg" width="200" height="150"></div>
+            Outing on DJ resort
+          </div>
+
+          <div class="polaroid">
+            <div class="img-placeholder"><img src="https://ibb.co/fdPfkhP9.jpg" width="200" height="150"></div>
+            Hiking
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DANCING CAT -->
+    <div class="section">
+      <h2>&gt; Dancing Cat</h2>
+      <div class="box cat-wrap">
+<pre class="cat">  /\_/\
+ ( o.o )  ♪
+  > ^ <
+</pre>
+        <div>
+          <p>Meet my dancing console cat mascot. Dance with her! 🐾</p>
+          <button class="sound-toggle">🔊 Toggle key sounds</button>
+          <audio src="cat-meow.mp3"></audio>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="section">
+      <h2>&gt; contact</h2>
+      <div class="box">
+        <p>Email: <a href="mailto:antarankat27@gmail.com">antarankat27@gmail.com</a></p>
+        <p>Facebook: <a>Katrice Trexia Antaran</a></p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const intro = document.getElementById("intro");
+const terminal = document.querySelector(".terminal");
+
+document.getElementById("openBtn").onclick = () => {
+  intro.classList.add("hidden");
+  terminal.classList.add("show");
+};
+
+function openAbout(id){
+  document.querySelectorAll('.about-section')
+    .forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+</script>
+
+</body>
+</html>
